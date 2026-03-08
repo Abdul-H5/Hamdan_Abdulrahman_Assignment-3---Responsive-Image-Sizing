@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Fast Food Images</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Paytone+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/grid.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <div class="grid-con center-grid-con">     
+        
+        <div class="col-span-full box">
+            <h1>Fast Food Menu</h1>
+        </div>
+
+        <!-- Method 1: srcset -->
+        <div class="col-span-full image-container">
+            <h2>1. French Fries (Using img srcset)</h2>
+            <p>This changes size based on the screen width.</p>
+            
+            <img src="images/fries-mobile.jpg" 
+                 srcset="images/fries-mobile.jpg 400w, 
+                         images/fries-tablet.jpg 800w, 
+                         images/fries-desktop.jpg 1200w" 
+                 sizes="(min-width: 1200px) 1200px, (min-width: 768px) 800px, 100vw" 
+                 alt="French fries with ketchup">
+        </div>
+
+        <!-- Method 2: Picture Tag -->
+        <div class="col-span-full image-container">
+            <h2>2. Fried Chicken (Using picture tag)</h2>
+            <p>This forces the browser to load specific images for desktop, tablet, and mobile.</p>
+            
+            <picture>
+                <source media="(min-width: 1200px)" srcset="images/chicken-desktop.jpg">
+                <source media="(min-width: 768px)" srcset="images/chicken-tablet.jpg">
+                <img src="images/chicken-mobile.jpg" alt="Plate of fried chicken">
+            </picture>
+        </div>
+
+        <!-- Method 3: CSS Background -->
+        <div class="col-span-full image-container">
+            <h2>3. Hamburgers (Using CSS Background)</h2>
+            <p>This image is loaded using CSS media queries.</p>
+            <div class="burger-background"></div>
+        </div>
+   </div>
+   
+   <script src="js/main.js"></script>
+
+</body>
+</html>
